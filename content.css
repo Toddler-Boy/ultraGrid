@@ -1,0 +1,50 @@
+/* As many columns as fit at the chosen video size; 16px is the gap between videos. */
+ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"], [page-subtype="channels"]) ytd-rich-grid-renderer:not([is-shorts-grid]) > #contents,
+ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-rich-shelf-renderer:not([is-shorts]):has(yt-lockup-view-model) #contents,
+ytd-browse[page-subtype="channels"] ytd-grid-renderer > #items {
+  display: grid !important;
+  /* Later videos fill the row above a full-width section. */
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--home-grid-video-size) + 16px), 1fr));
+  max-width: none !important;
+
+  > * {
+    grid-column: 1 / -1;
+  }
+
+  > :is(ytd-rich-item-renderer, yt-lockup-view-model) {
+    grid-column: auto;
+    width: auto !important;
+    min-width: 0;
+    margin-inline: 8px !important;
+  }
+}
+
+/* YouTube fixes the height of a collapsed shelf for its own, larger videos. */
+ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) ytd-rich-shelf-renderer:not([is-shorts]):has(yt-lockup-view-model) #contents {
+  height: auto !important;
+}
+
+/* The scrolling rows on a channel's Home tab, with the same number of videos in view as a grid row. */
+ytd-browse[page-subtype="channels"] yt-horizontal-list-renderer {
+  container-type: inline-size;
+
+  #items > yt-lockup-view-model {
+    box-sizing: border-box;
+    width: calc(100cqi / max(1, round(down, 100cqi / (var(--home-grid-video-size) + 16px)))) !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* The sidebar button; in the expanded sidebar it is a link without an address. */
+html[home-grid-hide-shorts] :is(ytd-guide-entry-renderer, ytd-mini-guide-entry-renderer):has(> a:is([href^="/shorts"], [title="Shorts"]:not([href]))),
+html[home-grid-hide-shorts] ytd-browse[page-subtype="channels"] ytd-item-section-renderer:has(ytd-reel-shelf-renderer) {
+  display: none !important;
+}
+
+html[home-grid-hide-shorts] ytd-browse:is([page-subtype="home"], [page-subtype="subscriptions"]) :is(
+  ytd-rich-section-renderer:has(a[href^="/shorts/"]),
+  ytd-rich-item-renderer:has(a[href^="/shorts/"])
+) {
+  display: none !important;
+}

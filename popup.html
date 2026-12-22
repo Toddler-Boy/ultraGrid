@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; }
+  body { width: 220px; margin: 0; padding: 14px; font: 14px system-ui, sans-serif; }
+  label { display: flex; justify-content: space-between; align-items: center; }
+  input { accent-color: #f03; }
+  input[type="range"] { width: 100%; margin: 8px 0 16px; }
+  input[type="checkbox"] { width: 18px; height: 18px; margin: 0; }
+</style>
+</head>
+<body>
+  <label for="videoSize">Video size <output id="sizeText"></output></label>
+  <input id="videoSize" type="range" min="160" max="500" step="10">
+  <label>Hide Shorts <input id="hideShorts" type="checkbox"></label>
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
